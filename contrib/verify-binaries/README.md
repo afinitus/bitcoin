@@ -44,7 +44,7 @@ this behavior, use the `--import-keys` flag.
 The script returns 0 if everything passes the checks. It returns 1 if either the
 signature check or the hash check doesn't pass. An exit code of >2 indicates an error.
 
-See the `Config` object for various options.
+Run `verify.py --help` (or `verify.py pub --help` / `verify.py bin --help`) to see all available options.
 
 #### Examples
 
