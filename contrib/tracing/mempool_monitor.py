@@ -17,11 +17,12 @@ from bcc import BPF, USDT
 PROGRAM = """
 # include <uapi/linux/ptrace.h>
 
-// The longest rejection reason is 114 chars and is generated in case of SCRIPT_ERR_EVAL_FALSE by
-// strprintf("block-script-verify-flag-failed (%s)", ScriptErrorString(check.GetScriptError()))
-#define MAX_REJECT_REASON_LENGTH        114
-// The longest string returned by RemovalReasonToString() is 'sizelimit'
-#define MAX_REMOVAL_REASON_LENGTH       9
+// The longest rejection reason is 116 chars and is generated in case of SCRIPT_ERR_EVAL_FALSE by
+// strprintf("mempool-script-verify-flag-failed (%s)", ScriptErrorString(result->first)).
+// Buffer sizes include room for the terminating NUL byte.
+#define MAX_REJECT_REASON_LENGTH        118
+// The longest string returned by RemovalReasonToString() is 'sizelimit' (9 chars)
+#define MAX_REMOVAL_REASON_LENGTH       10
 #define HASH_LENGTH                     32
 
 struct added_event
